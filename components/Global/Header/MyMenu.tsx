@@ -134,6 +134,7 @@ export default function MyMenu() {
                     <img
                         src={`https://secure-dcdn.cdn.nimg.jp/nicoaccount/usericon/${Math.floor(simplifiedUserData.id / 10000)}/${simplifiedUserData.id.toString()}.jpg`}
                         onError={(e: any) => {
+                            if (e.target.src === "https://secure-dcdn.cdn.nimg.jp/nicoaccount/usericon/defaults/blank.jpg") return
                             e.target.src
                                 = "https://secure-dcdn.cdn.nimg.jp/nicoaccount/usericon/defaults/blank.jpg"
                         }}

@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - 視聴ページで投稿者へのリンク先がチャンネルの場合誤ったURLへ飛ぶ問題を修正しました [#88](https://github.com/castella-cake/mintwatch/issues/88)
 - Turnstile ウィジェットを更新しました
 - 検索サジェストの単語が長すぎる場合に、文字がオーバーフローする問題を修正しました
+- アカウント画像のロードが失敗した場合に、フォールバック画像のロードにも失敗する状況で無限ループする可能性を修正しました
 
 ## 1.0.6 - 2026/11/12
 
