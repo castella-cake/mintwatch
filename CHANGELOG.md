@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - タイトル/アーティスト推定が、「～を歌ってくれたよ」形式のタイトル記述に対応しました
 
 ### Fixed
+- マイリスト・シリーズ・ユーザー検索の履歴がキーワード検索として記録される問題を修正しました
 - 視聴ページで投稿者へのリンク先がチャンネルの場合誤ったURLへ飛ぶ問題を修正しました [#88](https://github.com/castella-cake/mintwatch/issues/88)
 - Turnstile ウィジェットを更新しました
 - 検索サジェストの単語が長すぎる場合に、文字がオーバーフローする問題を修正しました
