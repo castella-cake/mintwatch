@@ -1,11 +1,10 @@
-import { useRecommendData } from "@/hooks/apiHooks/watch/recommendData"
 import { VideoItemCard } from "../Global/ItemCard/VideoItemCard"
 import { useGenresQuery } from "@/hooks/apiHooks/global/genres"
 import { useV2SearchData } from "@/hooks/apiHooks/search/v2SearchData"
+import { FeedRecommend } from "./Recommend/FeedRecommend"
 
 export function VideoTopGenre({ genre }: { genre: string }) {
     const { genresData } = useGenresQuery()
-    const recommendData = useRecommendData("video_top_genre_tag_recommend", genre, 10)
 
     const thisGenre = genresData && genresData.data.genres.find(g => g.key === genre)
     const genreLastCommentSearchData = useV2SearchData("keyword", thisGenre?.label ?? "", 10, "lastCommentTime", "desc", genre)
@@ -17,19 +16,7 @@ export function VideoTopGenre({ genre }: { genre: string }) {
                 <span className="videotop-genre-title-label">ジャンル</span>
                 <strong>{thisGenre?.label}</strong>
             </h2>
-            <div className="videotop-row videotop-recommend">
-                <div className="videotop-row-title">おすすめ動画</div>
-                <div className="videotop-row-items">
-                    {
-                        recommendData?.data?.items.map((item) => {
-                            if (!isValidVideoItem(item.content)) return null
-                            return (
-                                <VideoItemCard key={item.id} video={item.content as VideoItem} layoutType="vertical-simple" />
-                            )
-                        })
-                    }
-                </div>
-            </div>
+            <FeedRecommend genre={genre} />
             <div className="videotop-row videotop-recent-comments">
                 <div className="videotop-row-title">新着コメント</div>
                 <div className="videotop-row-items">

@@ -1,42 +1,16 @@
-import { useRecommendData } from "@/hooks/apiHooks/watch/recommendData"
 import { VideoItemCard } from "../Global/ItemCard/VideoItemCard"
 import { useMyWatchHistoryData } from "@/hooks/apiHooks/user/infinityHistoryData"
 import { FeedRanking } from "./FeedRanking/FeedRanking"
 import { IconArrowRight } from "@tabler/icons-react"
+import { FeedRecommend } from "./Recommend/FeedRecommend"
 
 export function VideoTopIndex() {
-    const recommendData = useRecommendData("video_top_recommend", undefined, 10)
     const { myWatchHistoryData } = useMyWatchHistoryData(20) // 重複消去のために余裕を持たせる
 
     return (
         <div className="videotop-feed">
-            <div className="videotop-row videotop-ranking">
-                <div className="videotop-row-title">ランキング</div>
-                <FeedRanking />
-            </div>
-            <div className="videotop-row videotop-recommend">
-                <div className="videotop-row-title">
-                    <span className="videotop-row-title-text">
-                        おすすめ動画
-                    </span>
-                    <a className="videotop-row-title-anchor" href="/recommendations">
-                        <span>
-                            もっと見る
-                        </span>
-                        <IconArrowRight />
-                    </a>
-                </div>
-                <div className="videotop-row-items">
-                    {
-                        recommendData?.data?.items.map((item) => {
-                            if (!isValidVideoItem(item.content)) return null
-                            return (
-                                <VideoItemCard key={item.id} video={item.content as VideoItem} layoutType="vertical-simple" />
-                            )
-                        })
-                    }
-                </div>
-            </div>
+            <FeedRanking />
+            <FeedRecommend />
             <div className="videotop-row videotop-history">
                 <div className="videotop-row-title">
                     <span className="videotop-row-title-text">

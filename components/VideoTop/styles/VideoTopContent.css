@@ -26,7 +26,7 @@
     border-radius: var(--radius);
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: .5em;
 }
 
 a.videotop-row-title-anchor, a.feed-ranking-moreactions-anchor {
@@ -112,3 +112,19 @@ a.videotop-row-title-anchor {
     gap: 8px;
 }
 
+a.videotop-recommenditem-reason {
+    text-decoration: none;
+    color: inherit;
+    background: var(--bgcolor2);
+    display: block;
+    border-radius: 1024px;
+    border: var(--border);
+    border-width: 2px;
+    padding: 4px 8px;
+    margin-top: var(--blocks-gap);
+    font-size: 0.875rem;
+    box-shadow: var(--box-shadow);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
