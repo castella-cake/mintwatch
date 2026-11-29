@@ -10,12 +10,14 @@ export function FeedRecommend({ genre }: { genre?: string }) {
                 <span className="videotop-row-title-text">
                     おすすめ動画
                 </span>
-                <a className="videotop-row-title-anchor" href="/recommendations">
-                    <span>
-                        もっと見る
-                    </span>
-                    <IconArrowRight />
-                </a>
+                { !genre && (
+                    <a className="videotop-row-title-anchor" href="/recommendations">
+                        <span>
+                            もっと見る
+                        </span>
+                        <IconArrowRight />
+                    </a>
+                )}
             </div>
             <div className="videotop-row-items">
                 {
