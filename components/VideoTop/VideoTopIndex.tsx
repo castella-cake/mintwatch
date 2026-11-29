@@ -2,6 +2,7 @@ import { VideoItemCard } from "../Global/ItemCard/VideoItemCard"
 import { useMyWatchHistoryData } from "@/hooks/apiHooks/user/infinityHistoryData"
 import { FeedRanking } from "./FeedRanking/FeedRanking"
 import { IconArrowRight } from "@tabler/icons-react"
+import { FeedNicoad } from "./Nicoad/FeedNicoad"
 import { FeedRecommend } from "./Recommend/FeedRecommend"
 
 export function VideoTopIndex() {
@@ -11,6 +12,7 @@ export function VideoTopIndex() {
         <div className="videotop-feed">
             <FeedRanking />
             <FeedRecommend />
+            <FeedNicoad />
             <div className="videotop-row videotop-history">
                 <div className="videotop-row-title">
                     <span className="videotop-row-title-text">

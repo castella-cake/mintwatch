@@ -1,0 +1,3 @@
+.feed-nicoad-card[data-must-mask="true"] .info-card-thumbnail img {
+    filter: blur(12px);
+}

@@ -231,6 +231,14 @@
     vertical-align: middle;
 }
 
+.info-card-count[data-count-type="nicoad"][data-decoration="gold"] {
+    color: #fa0;
+}
+
+.info-card-count[data-count-type="nicoad"][data-decoration="silver"] {
+    color: var(--textcolor1);
+}
+
 .info-card-desc {
     text-overflow: ellipsis;
     overflow: hidden;
