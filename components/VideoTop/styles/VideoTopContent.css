@@ -13,6 +13,18 @@
     gap: 16px;
 }
 
+.videotop-contentcontainer {
+    container-name: videotop-content;
+    container-type: inline-size;
+}
+
+@container videotop-content (width < 80rem) {
+    .videotop-content {
+        display: flex;
+        flex-direction: column;
+    }
+}
+
 .videotop-follow {
     grid-row: 1/6;
 }
