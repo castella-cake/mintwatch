@@ -35,7 +35,7 @@ export function CollectionsContent({ userId, isMyPage, nickname }: { userId: num
                     "/my/badge!",
                 ]}
                 >
-                    <title>マイページ 図鑑 - ニコニコ</title>
+                    <title>マイページ バッジ - ニコニコ</title>
                     <BadgeIframe userId={userId} />
                 </Match>
             )}
