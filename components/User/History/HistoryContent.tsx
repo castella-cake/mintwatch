@@ -6,7 +6,6 @@ import { NicoruHistory } from "./Nicoru"
 import { LiveWatchHistory } from "./Live/Watch"
 import { LiveOwnedTicketsHistory } from "./Live/OwnedTickets"
 import { LivePurchasedSerialsHistory } from "./Live/PurchasedSerials"
-import { TranslateHistory } from "./Translate"
 
 export function UserHistoryContent() {
     return (
@@ -23,9 +22,6 @@ export function UserHistoryContent() {
                 </NavigationAnchorButton>
                 <NavigationAnchorButton href="/my/nicoru/active">
                     ニコった
-                </NavigationAnchorButton>
-                <NavigationAnchorButton href="/my/history/translate_video">
-                    翻訳
                 </NavigationAnchorButton>
                 <ExternalAnchorButton href="https://ch.nicovideo.jp/my/purchased?ref=pc_mypage_history">
                     購入履歴を開く
@@ -80,10 +76,6 @@ export function UserHistoryContent() {
             >
                 <title>マイページ ニコった履歴 - ニコニコ</title>
                 <NicoruHistory type="send" />
-            </Match>
-            <Match targetPathname={["/my/history/translate_video!"]}>
-                <title>マイページ 翻訳履歴 - ニコニコ</title>
-                <TranslateHistory />
             </Match>
             <Match targetPathname={[
                 "/my/history/live!",

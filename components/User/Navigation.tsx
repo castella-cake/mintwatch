@@ -95,7 +95,6 @@ export function MyPageNavigation() {
                     "/my/history/like",
                     "/my/nicoru/",
                     "/my/nicoru/active",
-                    "/my/history/translate_video",
                     "/my/history/live",
                     "/my/history/owned-tickets",
                     "/my/history/purchased-serials",
