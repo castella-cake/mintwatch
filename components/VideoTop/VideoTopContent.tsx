@@ -19,6 +19,7 @@ export function VideoTopContent() {
 
     return (
         <div className="videotop-contentcontainer">
+            <title>ニコニコ動画</title>
             <div className="videotop-content">
                 {genresData?.data?.genres && genresData.data.genres.length > 0 && (
                     <div className="videotop-genres">

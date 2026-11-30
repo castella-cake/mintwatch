@@ -12,6 +12,9 @@ export function VideoTopGenre({ genre }: { genre: string }) {
 
     return (
         <div className="videotop-feed">
+            <title>
+                {`人気の動画「${thisGenre?.label}」 - ニコニコ動画`}
+            </title>
             <h2 className="videotop-genre-title">
                 <span className="videotop-genre-title-label">ジャンル</span>
                 <strong>{thisGenre?.label}</strong>
