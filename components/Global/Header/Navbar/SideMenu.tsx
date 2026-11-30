@@ -78,7 +78,7 @@ export default function SideMenu({ nodeRef, isEditMode, setIsEditMode, showMintT
 
     return (
         <div className="sidemenu-wrapper" data-animation={status} ref={wrapperTransitionRef} data-is-collapsed={isCollapsed} data-was-collapsed={wasCollapsedDuringExit} data-display-mode={displayMode}>
-            { !disableSeasonalEffects && isItWinterSeason() && <ZSnowBackground /> }
+            { !disableSeasonalEffects && isItWinterSeason() && <ZSnowBackground isActive={!isCollapsed} /> }
             <ReactFocusLock disabled={isDockMode && !isSideMenuShown}>
                 <div className="sidemenu-container" ref={nodeRef}>
                     <MWButton label="サイドメニューを閉じる" className="sidemenu-closebutton" onClick={() => setIsSideMenuShown(false)}><IconX /></MWButton>

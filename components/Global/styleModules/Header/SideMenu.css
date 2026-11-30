@@ -182,6 +182,7 @@
     height: 100vh;
     background: #02f2;
     position: fixed;
+    pointer-events: none;
 }
 
 .sidemenu-wrapper[data-display-mode="dock"] {
@@ -223,6 +224,14 @@
             margin-right: 0;
         }
     }
+}
+
+.sidemenu-wrapper[data-display-mode="dock"] .zsnow-canvas {
+    transition: opacity 0.2s ease;
+}
+
+.sidemenu-wrapper[data-display-mode="dock"][data-is-collapsed="true"] .zsnow-canvas {
+    opacity: 0;
 }
 
 .header-container[data-navbar-type="shinjuku"] .sidemenu-wrapper[data-display-mode="dock"] .sidemenu-container{

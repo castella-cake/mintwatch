@@ -14,7 +14,7 @@ const SNOW_COUNT = 80 // 雪の粒の数
 const BASE_FALL_SPEED = 1.5 // 基本落下速度
 const BASE_DRIFT_SPEED = 0.8 // 基本横流れ速度
 
-export function ZSnowBackground() {
+export function ZSnowBackground({ isActive = true }: { isActive?: boolean }) {
     const canvasRef = useRef<HTMLCanvasElement>(null)
     const animationFrameIdRef = useRef<number>(null!)
     const particlesRef = useRef<SnowParticle[]>([])
@@ -51,9 +51,10 @@ export function ZSnowBackground() {
         ctx.clearRect(0, 0, canvas.width, canvas.height)
 
         // 各雪の粒を更新・描画
+        // 色は全粒で共通のため、ループの外で一度だけ設定する
+        ctx.fillStyle = "rgba(255, 255, 255, 0.8)"
         particlesRef.current.forEach((particle) => {
             // 描画
-            ctx.fillStyle = "rgba(255, 255, 255, 0.8)"
             ctx.beginPath()
             ctx.arc(particle.x, particle.y, SNOW_SIZE, 0, Math.PI * 2)
             ctx.fill()
@@ -76,6 +77,8 @@ export function ZSnowBackground() {
     }, [])
 
     useEffect(() => {
+        // 非表示中はアニメーションループを回さない
+        if (!isActive) return
         initializeSnow()
         drawWithAnimationFrame()
 
@@ -91,7 +94,7 @@ export function ZSnowBackground() {
             }
             window.removeEventListener("resize", handleResize)
         }
-    }, [initializeSnow, drawWithAnimationFrame])
+    }, [isActive, initializeSnow, drawWithAnimationFrame])
 
     return (
         <canvas ref={canvasRef} className="zsnow-canvas" />
