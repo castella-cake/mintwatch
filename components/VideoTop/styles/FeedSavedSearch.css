@@ -1,0 +1,56 @@
+.videotop-savedsearch-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+a.videotop-savedsearch-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    max-width: 100%;
+    padding: 6px 12px;
+    border: var(--border);
+    border-width: 2px;
+    border-radius: 1024px;
+    background: var(--bgcolor2);
+    box-shadow: var(--box-shadow);
+    color: inherit;
+    font-size: 0.875rem;
+    text-decoration: none;
+    transition: var(--transition-normal);
+
+    &:hover, &:focus-visible {
+        background: var(--hover1);
+    }
+
+    svg {
+        flex-shrink: 0;
+        width: 1.25em;
+        height: 1.25em;
+        opacity: 0.7;
+    }
+
+    .videotop-savedsearch-item-main {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+
+        .videotop-savedsearch-item-word {
+            color: var(--textcolor1);
+            font-weight: bold;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .videotop-savedsearch-item-options {
+            color: var(--textcolor2);
+            font-size: 0.75rem;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+    }
+}
