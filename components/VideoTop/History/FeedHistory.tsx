@@ -1,9 +1,11 @@
 import { VideoItemCard } from "@/components/Global/ItemCard/VideoItemCard"
+import { EmptyNotice } from "@/components/Global/EmptyNotice"
 import { useMyWatchHistoryData } from "@/hooks/apiHooks/user/infinityHistoryData"
 import { IconArrowRight } from "@tabler/icons-react"
 
 export function FeedHistory() {
     const { myWatchHistoryData } = useMyWatchHistoryData(20) // 重複消去のために余裕を持たせる
+    const historyItems = myWatchHistoryData?.pages.flatMap(page => page.data.items).filter((v, i, a) => a.findIndex(t => t.video.id === v.video.id) === i).slice(0, 10)
 
     return (
         <div className="videotop-row videotop-history">
@@ -18,9 +20,10 @@ export function FeedHistory() {
                     <IconArrowRight />
                 </a>
             </div>
+            { historyItems?.length === 0 && <EmptyNotice contentName="履歴" /> }
             <div className="videotop-row-items">
                 {
-                    myWatchHistoryData?.pages.flatMap(page => page.data.items).filter((v, i, a) => a.findIndex(t => t.video.id === v.video.id) === i).slice(0, 10).map((item) => {
+                    historyItems?.map((item) => {
                         return (
                             <VideoItemCard key={item.itemId} video={item.video} layoutType="vertical-simple" />
                         )
